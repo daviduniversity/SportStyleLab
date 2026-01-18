@@ -1,0 +1,41 @@
+version: '3.8'
+services:
+  # 1. SQL Server (MS SQL) для Проекту №1: Замовлення (ПОВЕРТАЄМОСЯ ДО НЬОГО)
+  mssql-server:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql_server_orders
+    environment:
+      ACCEPT_EULA: "Y"
+      # Використовуємо простий пароль, щоб уникнути проблем
+      SA_PASSWORD: "Password123" 
+    ports:
+      # Змінимо порт, щоб уникнути конфліктів, як ми це робили з Postgres
+      - "1433:1433" 
+    volumes:
+      - mssql-data:/var/opt/mssql
+
+  # 2. MySQL для Проекту №2: Каталог
+  mysql-server:
+    image: mysql:8.0
+    container_name: mysql_server_catalog
+    environment:
+      MYSQL_ROOT_PASSWORD: "Password123"
+      MYSQL_DATABASE: SportStyle_CatalogDb
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+  
+  # 3. MongoDB для Проекту №3: Відгуки
+  mongodb:
+    image: mongo:latest
+    container_name: mongo_db_reviews
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mssql-data:
+  mysql-data:
+  mongo-data:

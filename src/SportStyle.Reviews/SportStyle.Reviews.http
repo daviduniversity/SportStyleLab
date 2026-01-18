@@ -1,0 +1,6 @@
+@SportStyle.Reviews_HostAddress = http://localhost:5294
+
+GET {{SportStyle.Reviews_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
